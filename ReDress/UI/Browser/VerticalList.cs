@@ -70,6 +70,10 @@ public class VerticalList<T> : IPagedList where T : notnull {
         UpdatePages();
     }
     /// <summary>
+    /// Sets the page width.
+    /// </summary>
+    public void SetPageWidth(int width) => PageWidth = Math.Max(1, width);
+    /// <summary>
     /// Toggles a collapsible detail section for the specified item.
     /// </summary>
     /// <param name="target">The item associated with the detail section.</param>

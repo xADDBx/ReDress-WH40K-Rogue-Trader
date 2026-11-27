@@ -379,8 +379,12 @@ public static class Patches {
                 }
                 if (overrides.TryGetValue(eeName, out var pair)) {
                     foreach (var mat in mats) {
-                        mat.SetTexture(ShaderProps._Ramp1, ee.PrimaryRamps[pair.PrimaryIndex]);
-                        mat.SetTexture(ShaderProps._Ramp2, ee.SecondaryRamps[pair.PrimaryIndex]);
+                        if (ee.PrimaryRamps.Count > pair.PrimaryIndex && pair.PrimaryIndex >= 0) {
+                            mat.SetTexture(ShaderProps._Ramp1, ee.PrimaryRamps[pair.PrimaryIndex]);
+                        }
+                        if (ee.SecondaryRamps.Count > pair.SecondaryIndex && pair.SecondaryIndex >= 0) {
+                            mat.SetTexture(ShaderProps._Ramp2, ee.SecondaryRamps[pair.SecondaryIndex]);
+                        }
                     }
                 }
             }

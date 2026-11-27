@@ -62,10 +62,10 @@ public static class Main {
     private static volatile GenderFilter m_GenderFilter = GenderFilter.Any;
     private static volatile RaceFilter m_RaceFilter = RaceFilter.Any;
     private static LiveEEPreview? m_Preview;
-    private static float m_BrowserWidth = (int)(EffectiveWindowWidth() * 0.95f);
+    private static float m_BrowserWidth => (int)(EffectiveWindowWidth() * 0.95f);
     private static readonly int[] m_CellsPerRowOptions = [2, 3, 4, 5, 6, 8];
     private static int CellsPerRow => Mathf.Clamp(m_Settings.PreviewCellsPerRow, 2, 8);
-    private static float m_CellWidth = m_BrowserWidth / 4.0f;
+    private static float m_CellWidth => m_BrowserWidth / CellsPerRow;
     internal static bool Load(UnityModManager.ModEntry modEntry) {
         Log = modEntry.Logger;
         Mod = modEntry;
@@ -107,7 +107,6 @@ public static class Main {
                 }
                 if (newUseLive) {
                     m_Preview ??= new();
-                    m_CellWidth = m_BrowserWidth / CellsPerRow;
                     using (HorizontalScope()) {
                         GUILayout.Label("Preview cells per row: ", AutoWidth());
                         foreach (var n in m_CellsPerRowOptions) {
@@ -120,6 +119,7 @@ public static class Main {
                         GUILayout.Label("   (fewer per row = larger previews)".Green(), AutoWidth());
                     }
                 }
+                IncludeBrowser.SetPageWidth((int)m_BrowserWidth);
                 DrawDiv();
                 DisclosureToggle(ref m_OpenedGuide, "Show Explanations", AutoWidth());
                 if (m_OpenedGuide) {

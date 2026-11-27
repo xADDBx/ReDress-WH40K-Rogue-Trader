@@ -49,7 +49,10 @@ public static class UIHelpers {
     public static GUILayout.VerticalScope VerticalScope(float width) => new(GUILayout.Width(width));
     public static GUILayout.VerticalScope VerticalScope(params GUILayoutOption[] options) => new(options);
     public static GUILayoutOption AutoWidth() => GUILayout.ExpandWidth(false);
-    public static float EffectiveWindowWidth() => 0.98f * UnityModManager.Params.WindowWidth;
+    public static float EffectiveWindowWidth() {
+        var screenWidth = Mathf.Max(1, Screen.width);
+        return 0.98f * Mathf.Clamp(UnityModManager.Params.WindowWidth, Mathf.Min(960, screenWidth), screenWidth);
+    }
     public static float CalculateLargestLabelSize(IEnumerable<string> items, GUIStyle? style = null) {
         style ??= GUI.skin.label;
         if (!items.Any()) {
