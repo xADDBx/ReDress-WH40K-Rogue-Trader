@@ -199,10 +199,10 @@ public static class Main {
                     }
                 }
                 DrawDiv();
-                CharacterPicker.OnFilterPickerGUI(null, GUILayout.Width(0.98f * UnityModManager.Params.WindowWidth));
+                CharacterPicker.OnFilterPickerGUI(null, GUILayout.Width(EffectiveWindowWidth()));
                 DrawDiv();
                 GUILayout.Label("Pick the character you want to modify:");
-                var changed = CharacterPicker.OnCharacterPickerGUI(null, GUILayout.Width(0.98f * UnityModManager.Params.WindowWidth));
+                var changed = CharacterPicker.OnCharacterPickerGUI(null, GUILayout.Width(EffectiveWindowWidth()));
                 Space(5);
                 if (changed) {
                     PickedUnit = CharacterPicker.CurrentUnit;
