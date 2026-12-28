@@ -35,9 +35,11 @@ public static class Helpers {
         CharGenConfig.Create(u, CharGenConfig.CharGenMode.Appearance).SetOnComplete(unit => {
             UnitEntityView view = unit.CreateView();
             UnitEntityView view2 = unit.View;
+            var wasInFogOfWar = unit.IsInFogOfWar;
             unit.DetachView();
             view2.DestroyViewObject();
             unit.AttachView(view);
+            unit.IsInFogOfWar = wasInFogOfWar;
             Game.Instance.Player.UpdateClaimedDlcRewardsByChosenAppearance(unit);
         }).SetOnClose(() => { }).SetOnCloseSoundAction(() => {
             SoundState.Instance.OnMusicStateChange(MusicStateHandler.MusicState.Setting);

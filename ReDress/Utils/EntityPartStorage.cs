@@ -209,6 +209,7 @@ public static class EntityPartStorage {
         perSave.IncludeByName[unit.UniqueId] = includes;
 
 
+        var wasInFogOfWar = unit.IsInFogOfWar;
         unit.DetachView();
 
         unit.ViewSettings.m_CustomPrefabGuid = unit.Gender == Kingmaker.Blueprints.Base.Gender.Male ? "4e901c9c06a71c045804730a9e934106" : "f0df7f3f33090404c9457166c5bea90b";
@@ -237,6 +238,7 @@ public static class EntityPartStorage {
             }
         }
         unit.AttachView(newView);
+        unit.IsInFogOfWar = wasInFogOfWar;
         var prefabEEs = unit.View.CharacterAvatar.EquipmentEntities?.Union(unit.View.CharacterAvatar.SavedEquipmentEntities?.Select(l => new EquipmentEntityLink() { AssetId = l.AssetId }.LoadAsset()).NotNull() ?? []) ?? [];
 
         var toExclude = prefabEEs.Except(currentEEs);
@@ -275,8 +277,10 @@ public static class EntityPartStorage {
         */
 
         var polymorphBuff = ResourcesLibrary.BlueprintsCache.Load("b5fe711b0755440093599873b4b4caf6") as BlueprintBuff;
+        var wasInFogOfWar = unit.IsInFogOfWar;
         unit.Buffs.Add(polymorphBuff);
         unit.Buffs.Remove(polymorphBuff);
+        unit.IsInFogOfWar = wasInFogOfWar;
 
         /* Neat:
         var oldView = unit.View;
