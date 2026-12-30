@@ -6,6 +6,7 @@ using Kingmaker.ResourceLinks;
 using Kingmaker.Visual.CharacterSystem;
 using Owlcat.Runtime.Core.Physics.PositionBasedDynamics;
 using Owlcat.Runtime.Core.Utility.Locator;
+using Owlcat.Runtime.Visual.FogOfWar;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -119,6 +120,8 @@ public sealed class LiveEEPreview : IDisposable {
     private float m_NextLightScan;
     private SphericalHarmonicsL2 m_SavedProbe;
     private bool m_SavedFog;
+    private FogOfWarArea? m_FowArea;
+    private bool m_SavedFowManual;
     private bool m_RenderStateSwapped;
 
     public LiveEEPreview() {
@@ -741,6 +744,7 @@ public sealed class LiveEEPreview : IDisposable {
         if (m_Cam == null || cam != m_Cam) {
             return;
         }
+        RestoreRenderState();
         m_SavedProbe = RenderSettings.ambientProbe;
         m_SavedFog = RenderSettings.fog;
         m_RenderStateSwapped = true;
@@ -767,6 +771,11 @@ public sealed class LiveEEPreview : IDisposable {
             sh.AddAmbientLight(AmbientColor);
             RenderSettings.ambientProbe = sh;
             RenderSettings.fog = false;
+            m_FowArea = FogOfWarArea.Active;
+            if (m_FowArea != null) {
+                m_SavedFowManual = m_FowArea.ApplyShaderManually;
+                m_FowArea.ApplyShaderManually = true;
+            }
         } catch (Exception ex) {
             Main.Log.Log($"Error trying to isolate the preview lighting\n{ex}");
             RestoreRenderState();
@@ -799,6 +808,10 @@ public sealed class LiveEEPreview : IDisposable {
         }
         RenderSettings.ambientProbe = m_SavedProbe;
         RenderSettings.fog = m_SavedFog;
+        if (m_FowArea != null) {
+            m_FowArea.ApplyShaderManually = m_SavedFowManual;
+        }
+        m_FowArea = null;
     }
 
     private Entry GetEntry(string key) {
